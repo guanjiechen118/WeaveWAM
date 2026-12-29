@@ -184,9 +184,22 @@
           </p>
         </div>
 
+        <figure class="figure-card" style="margin-bottom: 24px;">
+          <button type="button" class="figure-zoom-btn" aria-label="Zoom unified architecture, training, and closed-loop inference figure">
+            <img src="assets/figures/intro_architecture.png" alt="WeaveWAM unified causal MoE-MoT backbone, joint flow training, and action-only closed-loop control">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption class="figure-caption">
+            <strong>Figure 2. Unified Architecture, Joint Flow Training, and Action-Only Closed-Loop Control.</strong>
+            <em>(a)</em> 30B-A3B Video MoE and 0.9B Action MoT share 48 asymmetric block-causal attention layers.
+            <em>(b)</em> Under rectified flow matching, future video conditions on actions to learn physics while noisy actions never read future video.
+            <em>(c)</em> At deployment, a multi-step visual goal g* is sampled at t = 0 (or periodically every 7 blocks) and cached; each chunk prefills live camera observations once into the KV cache, denoises a 16-step action chunk solely on Action MoT without generating future video, executes on the robot, and feeds new observations back into the closed loop.
+          </figcaption>
+        </figure>
+
         <div data-tab-group>
           <div class="tab-bar" role="tablist" aria-label="Architecture pillars">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="arch-mot">1. Asymmetric Causal MoE-MoT &amp; Visual Goal</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="arch-mot">1. Stage 1 &amp; Goal-Conditioned Mask</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="arch-data">2. Stage 1 Data Engine &amp; VLM Audit</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="arch-prope">3. Block-Aligned Radial tanh PRoPE</button>
           </div>
@@ -670,7 +683,7 @@
             <span class="zoom-hint">Click to zoom</span>
           </button>
           <figcaption class="figure-caption">
-            <strong>Figure 9. Five-Latent Visual History Memory &amp; 32-Step Horizon.</strong> Seventeen causal history frames (pinned t = 0 plus 16 multi-scale frames spanning up to 224 commands / ~8.96 s at 25 Hz) compress into 5 compact Wan VAE memory latents preceding a 4-block rolling context, conditioning a 32-step forecast (executing the first 16 commands per replan).
+            <strong>Figure 10. Five-Latent Visual History Memory &amp; 32-Step Horizon.</strong> Seventeen causal history frames (pinned t = 0 plus 16 multi-scale frames spanning up to 224 commands / ~8.96 s at 25 Hz) compress into 5 compact Wan VAE memory latents preceding a 4-block rolling context, conditioning a 32-step forecast (executing the first 16 commands per replan).
           </figcaption>
         </figure>
 
@@ -861,7 +874,7 @@
             <span class="zoom-hint">Click to zoom</span>
           </button>
           <figcaption class="figure-caption">
-            <strong>Figure 11. Complete Autonomous Physical Rollouts (W4A16 NVFP4, 1&times; RTX 5090).</strong>
+            <strong>Figure 12. Complete Autonomous Physical Rollouts (W4A16 NVFP4, 1&times; RTX 5090).</strong>
             Top: ordered four-cube stacking (18/20 full successes, 97.50% PSR). Bottom: six-milestone desk organization (16/20 full successes, 96.67% PSR; all 4 failures reached 5/6 milestones and occurred solely at final slender-pen insertion).
           </figcaption>
         </figure>
@@ -873,7 +886,7 @@
             <span class="zoom-hint">Click to zoom</span>
           </button>
           <figcaption class="figure-caption">
-            <strong>Figure 10. Single-GPU W4A16 Action-Only Runtime on One RTX 5090.</strong> Within each undistilled 10-NFE chunk, the 30B-A3B Video MoE executes only at Euler step 1 to encode live views and populate the KV cache, while steps 2 to 10 run solely on the BF16 Action MoT branch without future video denoising (25.30 GiB peak allocated VRAM).
+            <strong>Figure 11. Single-GPU W4A16 Action-Only Runtime on One RTX 5090.</strong> Within each undistilled 10-NFE chunk, the 30B-A3B Video MoE executes only at Euler step 1 to encode live views and populate the KV cache, while steps 2 to 10 run solely on the BF16 Action MoT branch without future video denoising (25.30 GiB peak allocated VRAM).
           </figcaption>
         </figure>
 
