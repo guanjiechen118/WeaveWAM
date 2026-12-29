@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WeaveWAM: Weaving Open-Source Human and Robotic Data into a Causal World Action Model</title>
+  <title>WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model</title>
   <meta name="description" content="WeaveWAM is a ~31B causal World Action Model pre-trained and mid-trained exclusively on publicly available open-source and open-access human and robotic corpora.">
-  <meta property="og:title" content="WeaveWAM: Weaving Open-Source Human and Robotic Data into a Causal World Action Model">
+  <meta property="og:title" content="WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model">
   <meta property="og:description" content="A ~31B causal MoE-MoT World Action Model achieving 96.37% on RoboTwin 2.0 and real-time single-GPU dual-arm control on one RTX 5090.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://guanjiechen118.github.io/WeaveWAM/">
@@ -42,7 +42,7 @@
     <section class="hero">
       <div class="container">
         <h1 class="pub-title">
-          <span class="brand-accent">WeaveWAM</span>: Weaving Open-Source Human and Robotic Data into a Causal World Action Model
+          <span class="brand-accent">WeaveWAM</span>: Weaving Public Human and Robotic Data into a Causal World Action Model
         </h1>
 
         <div class="author-list" aria-label="Authors">
@@ -142,7 +142,7 @@
         <div class="abstract-card">
           <h2>Abstract</h2>
           <p>
-            Scaling generalist world action models (WAMs) has outgrown teleoperated robot data alone, making publicly available human, handheld, and robotic videos a compelling foundation. Yet weaving human and robotic data into one WAM faces three barriers: moving head cameras versus fixed robot viewpoints, unstructured narrations and articulated hands versus robot grippers and heterogeneous action spaces, and the runtime latency of generating future video before acting. We present <strong>WeaveWAM</strong>, a ~31B causal WAM pre-trained and mid-trained <strong>exclusively on publicly available open-source and open-access research data</strong>, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention so training learns joint visual-action dynamics while closed-loop control skips future video generation. Across four progressive stages, we pre-train on 60,000+ hours of egocentric manipulation with VLM-audited anti-hindsight captions and bounded radial tanh PRoPE that decouples head motion yet reduces to standard attention on fixed cameras; we then remove PRoPE, add visual goal conditioning, bridge low-motion human hands to robot grippers, and unify robot logs into observed end-effector trajectories. Post-trained downstream, WeaveWAM reaches <strong>96.37%</strong> overall success on RoboTwin 2.0 (highest overall across 50 tasks), <strong>28.53%</strong> bare (<strong>31.48%</strong> with three low-touch harnesses) across 54 RoboDojo suites with 5-latent visual memory, and <strong>90.0% / 80.0%</strong> real-world dual-arm success on one RTX 5090 under W4A16 quantization (<strong>37.8 to 50.0 actions/s</strong>). Together, these results show that progressively weaving public human and robotic corpora provides a scalable foundation for real-time generalist manipulation without large-scale proprietary teleoperation fleets.
+            Scaling generalist world action models (WAMs) has outgrown teleoperated robot data alone, making publicly available human, handheld, and robotic videos a compelling foundation. Yet weaving human and robotic data into one WAM faces three barriers: moving head cameras versus fixed robot viewpoints, unstructured narrations and articulated hands versus robot grippers and heterogeneous action spaces, and the runtime latency of generating future video before acting. We present <strong>WeaveWAM</strong>, a ~31B causal WAM pre-trained and mid-trained <strong>exclusively on publicly available open-source and open-access research data</strong>, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from action-conditioned future dynamics for sparse goal reuse and frequent, video-free closed-loop updates. Across four stages, we pre-train on 60,000+ hours of egocentric video with VLM-audited anti-hindsight captions and bounded radial tanh PRoPE that decouples head motion yet reduces to standard attention on fixed cameras; we then drop PRoPE, add origin-anchored goals, bridge low-motion hands to grippers, and unify robot logs into observed end-effector trajectories. Post-trained downstream, WeaveWAM reaches <strong>96.37%</strong> overall success on RoboTwin 2.0 (highest across 50 tasks), <strong>28.53%</strong> bare (<strong>31.48%</strong> with three low-touch harnesses) across 54 RoboDojo suites with 5-latent memory, and <strong>90.0% / 80.0%</strong> real-world dual-arm success on one RTX 5090 under W4A16 quantization (<strong>37.8 to 50.0 actions/s</strong>). Together, these results show that weaving public human and robotic corpora provides a scalable foundation for real-time generalist manipulation without proprietary teleoperation fleets.
           </p>
         </div>
 
@@ -190,7 +190,7 @@
             <span class="zoom-hint">Click to zoom</span>
           </button>
           <figcaption class="figure-caption">
-            <strong>Figure 2. Unified Architecture, Joint Flow Training, and Action-Only Closed-Loop Control.</strong>
+            <strong>Figure 2. Unified Architecture with Joint Flow Training and Action-Only Control.</strong>
             <em>(a)</em> 30B-A3B Video MoE and 0.9B Action MoT share 48 asymmetric block-causal attention layers.
             <em>(b)</em> Under rectified flow matching, future video conditions on actions to learn physics while noisy actions never read future video.
             <em>(c)</em> At deployment, a multi-step visual goal g* is sampled at t = 0 (or refreshed periodically) and cached; each chunk prefills live camera observations once into the KV cache, denoises a 16-step action chunk solely on Action MoT without generating future video, executes on the robot, and feeds new observations back into the closed loop.
@@ -222,7 +222,7 @@
                   <span class="zoom-hint">Click to zoom</span>
                 </button>
                 <figcaption class="figure-caption">
-                  <strong>Stages 2–3 Visual Goal &amp; Asymmetric Mask.</strong> Future video conditions on actions during training, whereas noisy action queries are masked from reading future video so closed-loop inference skips future video rollout completely.
+                  <strong>Goal-Conditioned Actions &amp; Action-Conditioned World Prediction.</strong> Separating self-generated visual goals (what should happen) from action-conditioned future dynamics (what will happen) lets the policy reuse one origin-anchored goal across multiple closed-loop updates while skipping future video rollout completely.
                 </figcaption>
               </figure>
             </div>
@@ -1049,7 +1049,7 @@
         <div class="bibtex-box">
           <button type="button" class="copy-btn" id="copy-bibtex-btn">Copy BibTeX</button>
           <pre id="bibtex-code">@article{chen2026weavewam,
-  title   = {WeaveWAM: Weaving Open-Source Human and Robotic Data
+  title   = {WeaveWAM: Weaving Public Human and Robotic Data
              into a Causal World Action Model},
   author  = {Chen, Guanjie and Qian, Runjia and Wang, Zile and Zou, Kai and
              Li, Jiaxin and Wu, Fan and Zhou, Yuhan and Jiang, Boyi and
