@@ -193,7 +193,7 @@
             <strong>Figure 2. Unified Architecture, Joint Flow Training, and Action-Only Closed-Loop Control.</strong>
             <em>(a)</em> 30B-A3B Video MoE and 0.9B Action MoT share 48 asymmetric block-causal attention layers.
             <em>(b)</em> Under rectified flow matching, future video conditions on actions to learn physics while noisy actions never read future video.
-            <em>(c)</em> At deployment, a multi-step visual goal g* is sampled at t = 0 (or periodically every 7 blocks) and cached; each chunk prefills live camera observations once into the KV cache, denoises a 16-step action chunk solely on Action MoT without generating future video, executes on the robot, and feeds new observations back into the closed loop.
+            <em>(c)</em> At deployment, a multi-step visual goal g* is sampled at t = 0 (or refreshed periodically) and cached; each chunk prefills live camera observations once into the KV cache, denoises a 16-step action chunk solely on Action MoT without generating future video, executes on the robot, and feeds new observations back into the closed loop.
           </figcaption>
         </figure>
 
