@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeaveWAM: Weaving Open-Source Human and Robotic Data into a Causal World Action Model</title>
+  <meta name="description" content="WeaveWAM is a ~31B causal World Action Model pre-trained and mid-trained exclusively on publicly available open-source and open-access human and robotic corpora.">
+  <meta property="og:title" content="WeaveWAM: Weaving Open-Source Human and Robotic Data into a Causal World Action Model">
+  <meta property="og:description" content="A ~31B causal MoE-MoT World Action Model achieving 96.37% on RoboTwin 2.0 and real-time single-GPU dual-arm control on one RTX 5090.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guanjiechen118.github.io/WeaveWAM/">
+  <meta property="og:image" content="https://guanjiechen118.github.io/WeaveWAM/assets/figures/overview.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Compact Sticky Academic Navigation -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="#top">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>WeaveWAM</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Architecture</a>
+        <a href="#egocentric">Egocentric</a>
+        <a href="#robotwin">RoboTwin 2.0</a>
+        <a href="#robodojo">RoboDojo</a>
+        <a href="#real-world">Real-World</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====================================================================
+         Hero Section (Classic Academic Paper Header)
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="pub-title">
+          <span class="brand-accent">WeaveWAM</span>: Weaving Open-Source Human and Robotic Data into a Causal World Action Model
+        </h1>
+
+        <div class="author-list" aria-label="Authors">
+          <span class="author-item">Guanjie Chen<sup>1,2</sup>,</span>
+          <span class="author-item">Runjia Qian<sup>1</sup>,</span>
+          <span class="author-item">Zile Wang<sup>1</sup>,</span>
+          <span class="author-item">Kai Zou<sup>1</sup>,</span>
+          <span class="author-item">Jiaxin Li<sup>1</sup>,</span>
+          <span class="author-item">Fan Wu<sup>1,5</sup>,</span>
+          <span class="author-item">Yuhan Zhou<sup>1</sup>,</span>
+          <span class="author-item">Boyi Jiang<sup>1</sup>,</span>
+          <span class="author-item">Yunyi Li<sup>1,5</sup>,</span>
+          <span class="author-item">Yuzhong Wu<sup>1</sup>,</span>
+          <span class="author-item">Fan Xie<sup>1</sup>,</span>
+          <span class="author-item">Yaokun Li<sup>1</sup>,</span>
+          <span class="author-item">Xingyu Lai<sup>1,4</sup>,</span>
+          <span class="author-item">Jihai Zhang<sup>3</sup>,</span>
+          <span class="author-item">Zidong Wang<sup>1,3</sup>,</span>
+          <span class="author-item">Ping Liu<sup>1</sup>,</span>
+          <span class="author-item">Jingqi Tong<sup>6</sup>,</span>
+          <span class="author-item">Yurong Mou<sup>6</sup>,</span>
+          <span class="author-item">Zexiang Liu<sup>1</sup>,</span>
+          <span class="author-item">Fei Kang<sup>1</sup>,</span>
+          <span class="author-item">Mengyin An<sup>1</sup>,</span>
+          <span class="author-item">Jiancheng He<sup>1</sup>,</span>
+          <span class="author-item">Hua Xue<sup>1</sup>,</span>
+          <span class="author-item">Bolun Wang<sup>1</sup>,</span>
+          <span class="author-item">Yang Liu<sup>1&dagger;</sup>,</span>
+          <span class="author-item">Yaohui Wang<sup>1&dagger;</sup>,</span>
+          <span class="author-item">Yangguang Li<sup>1&dagger;</sup></span>
+        </div>
+
+        <div class="affiliation-list" aria-label="Affiliations">
+          <span><sup>1</sup>Riemann Dynamics</span>
+          <span><sup>2</sup>SJTU</span>
+          <span><sup>3</sup>CUHK</span>
+          <span><sup>4</sup>THU</span>
+          <span><sup>5</sup>NTU</span>
+          <span><sup>6</sup>FDU</span>
+        </div>
+        <p class="author-note"><sup>&dagger;</sup>Corresponding authors.</p>
+
+        <!-- Update href below once the arXiv or PDF URL is live -->
+        <div class="hero-actions" aria-label="Paper links">
+          <a class="pill-btn" href="#overview" id="paper-link" title="Update href in index.html with the published arXiv / PDF URL">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Paper / Technical Report</span>
+          </a>
+        </div>
+
+        <!-- Headline Metrics Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-value tabular">60,000+ h</div>
+            <div class="kpi-label">Public egocentric human video</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value accent tabular">96.37%</div>
+            <div class="kpi-label">RoboTwin 2.0 overall (50 tasks)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value teal tabular">85.0% / 97.1%</div>
+            <div class="kpi-label">Real-world dual-arm SR / PSR</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value tabular">37.8–50.0 Hz</div>
+            <div class="kpi-label">Single RTX 5090 (W4A16, 25.3 GiB)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Overview: Teaser Figure + Abstract + 4-Stage Weaving Curriculum
+         ==================================================================== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <figure class="figure-card">
+          <button type="button" class="figure-zoom-btn" aria-label="Zoom overview figure">
+            <img src="assets/figures/overview.png" alt="Overview of WeaveWAM architecture, four-stage training pipeline, and headline results">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption class="figure-caption">
+            <strong>Figure 1. Overview of WeaveWAM and headline results.</strong>
+            <em>Left:</em> publicly available egocentric, UMI, simulated, and robotic corpora train a ~31B causal MoE-MoT world action model.
+            <em>Top right:</em> headline success rates on RoboTwin 2.0 (96.37% overall across 50 tasks), real-world dual-arm control (85.0% mean SR / 97.1% PSR), and RoboDojo (28.5% bare vs. 31.5% with three low-touch static harnesses).
+            <em>Bottom right:</em> progressive four-stage training from egocentric PRoPE pre-training through cross-embodiment and observed EEF training to downstream deployment.
+          </figcaption>
+        </figure>
+
+        <div class="abstract-card">
+          <h2>Abstract</h2>
+          <p>
+            Scaling generalist world action models (WAMs) has outgrown teleoperated robot data alone, making publicly available human, handheld, and robotic videos a compelling foundation. Yet weaving human and robotic data into one WAM faces three barriers: moving head cameras versus fixed robot viewpoints, unstructured narrations and articulated hands versus robot grippers and heterogeneous action spaces, and the runtime latency of generating future video before acting. We present <strong>WeaveWAM</strong>, a ~31B causal WAM pre-trained and mid-trained <strong>exclusively on publicly available open-source and open-access research data</strong>, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention so training learns joint visual-action dynamics while closed-loop control skips future video generation. Across four progressive stages, we pre-train on 60,000+ hours of egocentric manipulation with VLM-audited anti-hindsight captions and bounded radial tanh PRoPE that decouples head motion yet reduces to standard attention on fixed cameras; we then remove PRoPE, add visual goal conditioning, bridge low-motion human hands to robot grippers, and unify robot logs into observed end-effector trajectories. Post-trained downstream, WeaveWAM reaches <strong>96.37%</strong> overall success on RoboTwin 2.0 (highest overall across 50 tasks), <strong>28.53%</strong> bare (<strong>31.48%</strong> with three low-touch harnesses) across 54 RoboDojo suites with 5-latent visual memory, and <strong>90.0% / 80.0%</strong> real-world dual-arm success on one RTX 5090 under W4A16 quantization (<strong>37.8 to 50.0 actions/s</strong>). Together, these results show that progressively weaving public human and robotic corpora provides a scalable foundation for real-time generalist manipulation without large-scale proprietary teleoperation fleets.
+          </p>
+        </div>
+
+        <div class="stage-grid" aria-label="Progressive four-stage curriculum">
+          <article class="stage-card s1">
+            <span class="stage-badge">Stage 1</span>
+            <h3>Egocentric Pre-Training</h3>
+            <p>60,000+ h of public first-person human video (Egocentric-100K, Xperience-10M, EgoVerse, Ego4D), VLM-audited anti-hindsight captions, 58D head-compensated hands, and radial tanh PRoPE.</p>
+          </article>
+          <article class="stage-card s2">
+            <span class="stage-badge">Stage 2</span>
+            <h3>Cross-Embodiment Bridging</h3>
+            <p>Clean PRoPE removal via stationary identity (P = I<sub>4</sub>), explicit visual goal latent, 27 open interfaces (12.84M windows), low-motion human segments, and fingertip-to-gripper projection.</p>
+          </article>
+          <article class="stage-card s3">
+            <span class="stage-badge">Stage 3</span>
+            <h3>Observed EEF Mid-Training</h3>
+            <p>17 curated open robot and UMI sources (150,872 windows, 173.5 h) standardized into future observed 10D/20D end-effector poses and gripper trajectories with scene-grounded Qwen3-VL conditioning.</p>
+          </article>
+          <article class="stage-card s4">
+            <span class="stage-badge">Stage 4</span>
+            <h3>Post-Training &amp; Real Control</h3>
+            <p>Planner-free global goals on RoboTwin 2.0, 5-latent visual history memory on RoboDojo, and video-MoE W4A16 NVFP4 action-only control on one consumer RTX 5090.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Architecture & Data Engine (Interactive 3-Pillar Explorer)
+         ==================================================================== -->
+    <section class="section section-alt" id="method">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Architecture &amp; Data Engine</span>
+          <h2 class="section-title">Three Architectural Principles for Cross-Domain Weaving</h2>
+          <p class="section-lead">
+            Rather than chaining a bidirectional video planner with an external inverse dynamics model, WeaveWAM unifies predictive world modeling, head-motion decoupling, and action-only closed-loop deployment inside one ~31B causal MoE-MoT transformer.
+          </p>
+        </div>
+
+        <div data-tab-group>
+          <div class="tab-bar" role="tablist" aria-label="Architecture pillars">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="arch-mot">1. Asymmetric Causal MoE-MoT &amp; Visual Goal</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="arch-data">2. Stage 1 Data Engine &amp; VLM Audit</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="arch-prope">3. Block-Aligned Radial tanh PRoPE</button>
+          </div>
+
+          <!-- Pillar 1: MoE-MoT & Visual Goal -->
+          <div class="tab-panel is-active" data-tab-panel="arch-mot">
+            <div class="two-col">
+              <figure class="figure-card">
+                <button type="button" class="figure-zoom-btn" aria-label="Zoom Stage 1 architecture figure">
+                  <img src="assets/figures/ego_architecture.png" alt="Stage 1 egocentric dual-branch MoE-MoT architecture">
+                  <span class="zoom-hint">Click to zoom</span>
+                </button>
+                <figcaption class="figure-caption">
+                  <strong>Stage 1 Dual-Branch MoE-MoT.</strong> Frozen Qwen3-VL and Wan VAE pair with 58D hand adapters across 48 shared block-causal attention layers, branching into the 30B-A3B Video MoE and video-initialized 0.9B Action MoT.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <button type="button" class="figure-zoom-btn" aria-label="Zoom goal-conditioned architecture figure">
+                  <img src="assets/figures/architecture.png" alt="Stages 2 and 3 goal-conditioned architecture and asymmetric 8x8 block-causal attention mask">
+                  <span class="zoom-hint">Click to zoom</span>
+                </button>
+                <figcaption class="figure-caption">
+                  <strong>Stages 2–3 Visual Goal &amp; Asymmetric Mask.</strong> Future video conditions on actions during training, whereas noisy action queries are masked from reading future video so closed-loop inference skips future video rollout completely.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Data Engine -->
+          <div class="tab-panel" data-tab-panel="arch-data">
+            <figure class="figure-card">
+              <button type="button" class="figure-zoom-btn" aria-label="Zoom Stage 1 data pipeline figure">
+                <img src="assets/figures/data_pipeline.png" alt="Stage 1 egocentric data processing pipeline">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+              <figcaption class="figure-caption">
+                <strong>Stage 1 Egocentric Data Engine.</strong> Parallel geometry and language streams turn 60,000+ h of public first-person video into 17.38M synchronized triplets (~45.6k event-hours). Clips with camera jumps &gt;0.50 m / 100 ms are quarantined; HaMeR + VGGT/DA3 recover block-local 58D hand trajectories; anti-hindsight bilingual captions are audited by an independent 9-dimension, 100-point VLM judge.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Pillar 3: PRoPE -->
+          <div class="tab-panel" data-tab-panel="arch-prope">
+            <figure class="figure-card">
+              <button type="button" class="figure-zoom-btn" aria-label="Zoom radial tanh PRoPE figure">
+                <img src="assets/figures/prope.png" alt="Block-aligned radial tanh PRoPE formulation and BF16 numerical probes">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+              <figcaption class="figure-caption">
+                <strong>Block-Aligned Radial tanh PRoPE.</strong> Radially compressing translation norms (s = 1.0 m) strictly bounds singular values (&sigma;<sub>max</sub> &lt; &phi; &approx; 1.619, &kappa; &lt; &phi;&sup2; &approx; 2.619), reducing BF16 query gradient amplification from 740&times; to 1.21&times; and restoring post-norm cosine similarity from 0.103 to 0.898. On fixed cameras it reduces algebraically to P = I<sub>4</sub>, enabling clean removal in Stages 2 to 4.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Publicly Available Pre-Training and Mid-Training Corpora</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Source Family</th>
+                <th>Public Open-Source &amp; Open-Access Corpora</th>
+                <th class="num">Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stage 1</strong></td>
+                <td>Egocentric human video</td>
+                <td>Egocentric-100K, Xperience-10M, EgoVerse, Ego4D (17.38M audited events)</td>
+                <td class="num">60,000+ h</td>
+              </tr>
+              <tr>
+                <td><strong>Stage 2</strong></td>
+                <td>Human hands &amp; gloves</td>
+                <td>Low-motion Stage 1 hand segments &amp; PSI Glove (SynData)</td>
+                <td class="num">2.48M windows</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Handheld grippers</td>
+                <td>UMI DualGripper</td>
+                <td class="num">4.81M windows</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Simulation</td>
+                <td>LIBERO, RoboCasa, RoboTwin</td>
+                <td class="num">0.71M windows</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Multi-embodiment robots</td>
+                <td>AgiBot, InternData, DROID, OXE, RoboCOIN, BaiHu, TRLC-DK1, RoboChallenge</td>
+                <td class="num">4.83M windows</td>
+              </tr>
+              <tr class="row-highlight">
+                <td></td>
+                <td>All 27 open interfaces</td>
+                <td>Power-law balanced cross-embodiment pool (exponent 0.43, 10&times; cap)</td>
+                <td class="num focus">12,836,664 windows</td>
+              </tr>
+              <tr>
+                <td><strong>Stage 3</strong></td>
+                <td>Curated robot &amp; UMI EEF</td>
+                <td>11 dual-arm + 6 single-arm public sources (173.49 window-hours, 10D/20D EEF)</td>
+                <td class="num">150,872 windows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Stage 1: Real Synchronized Egocentric Foresight & PRoPE Videos
+         ==================================================================== -->
+    <section class="section" id="egocentric">
+      <div class="container-wide">
+        <div class="section-header">
+          <span class="section-eyebrow">Stage 1 · Egocentric Pre-Training</span>
+          <h2 class="section-title">Open-Loop Human World-Action Foresight &amp; Head-Motion Conditioning</h2>
+          <p class="section-lead">
+            Conditioned solely on the initial frame, the event caption, and recorded head-camera poses, Stage 1 jointly rolls out future egocentric video and 58D bimanual hand trajectories prior to adding robot trajectories.
+          </p>
+        </div>
+
+        <!-- 6-Clip Synchronized Video Gallery (matches Figure 7) -->
+        <div class="toolbar-row">
+          <h3 class="sub-heading">Held-Out Egocentric Video &amp; Hand Foresight (3.33 s Open-Loop)</h3>
+          <div class="video-controls">
+            <button type="button" class="ctrl-btn" data-video-replay="#ego-gallery-grid">Replay All (Synced)</button>
+            <button type="button" class="ctrl-btn" data-video-pause="#ego-gallery-grid">Pause All</button>
+          </div>
+        </div>
+
+        <div class="ego-grid" id="ego-gallery-grid">
+          <!-- Case 06 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-06_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-06_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(a) Place the gold necklace into the pink display box.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>20.0&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>36.4 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>7.9&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 20 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-20_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-20_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(b) Cut the red chili peppers into small pieces on the cutting board.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>7.0&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>42.4 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>5.6&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 19 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-19_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-19_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(c) Fold the pink fabric and then thread the needle.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>5.6&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>43.4 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>6.7&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 29 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-29_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-29_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(d) Peel the apple with a knife.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>0.4&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>23.6 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>6.5&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 13 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-13_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-13_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(e) String the yellow beads onto the thread.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>2.2&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>40.0 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>7.3&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 04 -->
+          <article class="ego-card" title="Click to re-sync GT and Predicted">
+            <div class="ego-pair">
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-04_gt.mp4" type="video/mp4"></video>
+                <span class="video-tag">Real (GT)</span>
+              </div>
+              <div class="video-tile">
+                <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/ego/case-04_pred.mp4" type="video/mp4"></video>
+                <span class="video-tag tag-pred">WeaveWAM Predicted</span>
+              </div>
+            </div>
+            <div class="ego-meta">
+              <p class="ego-instr">(f) Wash the green peppers under the running water in the sink.</p>
+              <div class="metric-pills">
+                <span class="metric-pill">Head turn <strong>25.6&deg;</strong></span>
+                <span class="metric-pill">3D wrist MAE <strong>105.0 mm</strong></span>
+                <span class="metric-pill">Finger MAE <strong>9.3&deg;</strong></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3-Way PRoPE Head-Turn Ablation Videos (6.67 s) -->
+        <div class="toolbar-row" style="margin-top: 42px;">
+          <h3 class="sub-heading">Radial tanh PRoPE Ablation Under Large Head Turns (6.67 s Open-Loop, &minus;31.6% Mean Wrist MAE)</h3>
+          <div class="video-controls">
+            <button type="button" class="ctrl-btn" data-video-replay="#prope-video-tabs">Replay Synced</button>
+            <button type="button" class="ctrl-btn" data-video-pause="#prope-video-tabs">Pause</button>
+          </div>
+        </div>
+
+        <div id="prope-video-tabs" data-tab-group>
+          <div class="tab-bar" role="tablist" aria-label="PRoPE ablation clips">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="prope-a">Clip A: Rinse Strainer (20.4&deg; Right Turn)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-b">Clip B: Cut Thread (25.2&deg; Left Turn)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-c">Clip C: Wipe Toy Gun (0.1&deg; Stationary View)</button>
+          </div>
+
+          <!-- Clip A: Rinse Strainer (case-15) -->
+          <div class="tab-panel is-active" data-tab-panel="prope-a">
+            <div class="prope-compare-card">
+              <div class="prope-trio">
+                <div class="video-tile">
+                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_gt.mp4" type="video/mp4"></video>
+                  <span class="video-tag">Ground Truth</span>
+                </div>
+                <div class="video-tile">
+                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_noprope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-warn">Without PRoPE (157.9 mm)</span>
+                </div>
+                <div class="video-tile">
+                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_prope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-teal">With Radial tanh PRoPE (126.4 mm)</span>
+                </div>
+              </div>
+              <div class="prope-summary">
+                <span><strong>Rinse the metal strainer under the running tap and place it on the counter.</strong> Without PRoPE, the sink tilts at rest and misses the 20.4&deg; right turn; with PRoPE, the horizon stays level and the right counter enters view on schedule.</span>
+                <span class="prope-delta">Wrist MAE &minus;20% (157.9 &rarr; 126.4 mm)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clip B: Cut Thread (case-21) -->
+          <div class="tab-panel" data-tab-panel="prope-b">
+            <div class="prope-compare-card">
+              <div class="prope-trio">
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-21_gt.mp4" type="video/mp4"></video>
+                  <span class="video-tag">Ground Truth</span>
+                </div>
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-21_noprope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-warn">Without PRoPE (204.0 mm)</span>
+                </div>
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-21_prope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-teal">With Radial tanh PRoPE (114.2 mm)</span>
+                </div>
+              </div>
+              <div class="prope-summary">
+                <span><strong>Cut the thread on the green fabric with scissors.</strong> Without PRoPE, the black box stays pinned to the right edge during the 25.2&deg; left turn (peaking at 352 mm error); with PRoPE, the diagonal mat edge enters upper left as the box exits cleanly.</span>
+                <span class="prope-delta">Wrist MAE &minus;44% (204.0 &rarr; 114.2 mm)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clip C: Wipe Toy Gun (case-02, stationary view) -->
+          <div class="tab-panel" data-tab-panel="prope-c">
+            <div class="prope-compare-card">
+              <div class="prope-trio">
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-02_gt.mp4" type="video/mp4"></video>
+                  <span class="video-tag">Ground Truth</span>
+                </div>
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-02_noprope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-warn">Without PRoPE (143.0 mm)</span>
+                </div>
+                <div class="video-tile">
+                  <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-02_prope.mp4" type="video/mp4"></video>
+                  <span class="video-tag tag-teal">With Radial tanh PRoPE (71.3 mm)</span>
+                </div>
+              </div>
+              <div class="prope-summary">
+                <span><strong>Wipe the white toy gun with the pink cloth.</strong> Under a near-stationary viewpoint (0.1&deg; head turn), Radial tanh PRoPE reduces cleanly to standard attention (P = I<sub>4</sub>), preserving crisp bimanual contact and cutting wrist error in half.</span>
+                <span class="prope-delta">Wrist MAE &minus;50% (143.0 &rarr; 71.3 mm)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 20px;">
+          <figure class="figure-card">
+            <button type="button" class="figure-zoom-btn" aria-label="Zoom validation scaling figure">
+              <img src="assets/figures/ego_scaling.png" alt="Stage 1 validation loss scaling and 3D wrist error across head-turn clips">
+              <span class="zoom-hint">Click to zoom</span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Validation Scaling &amp; Wrist Error.</strong> Radial tanh PRoPE accelerates held-out validation loss reduction and lowers 3D bilateral wrist MAE across all four 6.67 s head-turn clips (mean 193.6 &rarr; 132.4 mm, &minus;31.6%).
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <button type="button" class="figure-zoom-btn" aria-label="Zoom PRoPE trajectory ablation figure">
+              <img src="assets/figures/prope_ablation.png" alt="Matched 6.67s head-turn ablation strips and wrist error curves">
+              <span class="zoom-hint">Click to zoom</span>
+            </button>
+            <figcaption class="figure-caption">
+              <strong>Frame-by-Frame Trajectory Alignment.</strong> Matched 6.67 s rollouts and 3D wrist error curves for the two large head-turn cases (Clips A and B above; labeled B and C in the paper), showing how radial tanh PRoPE prevents horizon tilt and viewpoint lag.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Stage 4a: RoboTwin 2.0 (96.37% Overall across 50 Tasks)
+         ==================================================================== -->
+    <section class="section section-alt" id="robotwin">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Stage 4a · Multi-Task Bimanual Simulation</span>
+          <h2 class="section-title">RoboTwin 2.0: 96.37% Overall Across All 50 Official Tasks</h2>
+          <p class="section-lead">
+            Evaluated over 10,000 disjoint episodes (100 seeds &times; 50 tasks &times; 2 domains) using a single frozen checkpoint with planner-free global terminal visual goals and zero privileged simulator state.
+          </p>
+        </div>
+
+        <!-- Interactive Leaderboard Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">RoboTwin 2.0 Leaderboard (23 VLA &amp; WAM Policies)</h3>
+              <p class="chart-sub">Official 50-task benchmark · 5,000 Clean + 5,000 Randomized episodes · Sorted descending</p>
+            </div>
+            <div class="video-controls" role="group" aria-label="Leaderboard metric selector">
+              <button type="button" class="tab-btn is-active" data-rt-metric="overall">Overall</button>
+              <button type="button" class="tab-btn" data-rt-metric="clean">Clean (Easy)</button>
+              <button type="button" class="tab-btn" data-rt-metric="rand">Randomized (Hard)</button>
+            </div>
+          </div>
+          <div class="bar-list" id="rt-leaderboard-bars"></div>
+        </div>
+
+        <div class="two-col" style="margin-top: 20px;">
+          <div class="callout">
+            <strong>Broad Multi-Task Mastery:</strong> WeaveWAM achieves <strong>96.68%</strong> on <code>demo_clean</code> (4,834/5,000), <strong>96.06%</strong> on <code>demo_randomized</code> (4,803/5,000), and <strong>96.37%</strong> overall (highest overall in Table 4), scoring 100% on 21/50 tasks per domain (15/50 at 200/200) and &ge;90% on 45/50 tasks per domain with only a 0.62 pp clean-to-randomized drop.
+          </div>
+          <div class="callout teal">
+            <strong>Tight-Clearance Failure Concentration:</strong> Across 10,000 episodes, only 363 trials fail, and <strong>151/363 (41.6%)</strong> concentrate in just three fine-contact tasks (<code>hanging_mug</code>: 67, <code>turn_switch</code>: 44, <code>put_object_cabinet</code>: 40), echoing the exact slender-pen insertion bottleneck observed on the physical robot.
+          </div>
+        </div>
+
+        <!-- Interactive 50-Task Explorer -->
+        <div class="chart-card" style="margin-top: 20px;">
+          <div class="task-toolbar">
+            <div>
+              <h3 class="chart-title">Per-Task Breakdown Across All 50 RoboTwin 2.0 Tasks</h3>
+              <p class="chart-sub" id="rt-50-count">50 / 50 tasks shown</p>
+            </div>
+            <div class="video-controls" style="flex-wrap: wrap;">
+              <input type="search" id="rt-50-search" class="task-search" placeholder="Search task (e.g. hanging, mug, stack)..." aria-label="Search RoboTwin tasks">
+              <button type="button" class="ctrl-btn is-active" data-rt-filter="all">All 50</button>
+              <button type="button" class="ctrl-btn" data-rt-filter="perfect">200/200 Perfect (15)</button>
+              <button type="button" class="ctrl-btn" data-rt-filter="tight">&lt;90% Tight-Clearance</button>
+            </div>
+          </div>
+          <div class="task-grid-50" id="rt-50-grid"></div>
+        </div>
+
+        <!-- Optional Drop-In Simulation Video Showcase -->
+        <div class="slot-grid">
+          <div class="slot-card">
+            <div class="slot-media" data-dropin-slot="robotwin_demo_1">
+              <img src="assets/frames/ext_robotwin_stack.jpg" alt="RoboTwin 2.0 bimanual ALOHA-AgileX manipulation preview">
+              <span class="video-tag tag-pred">RoboTwin 2.0 · Global Goal</span>
+            </div>
+            <div class="slot-body">
+              <h4>Planner-Free Global Visual Goal Rollout</h4>
+              <p>Synthesizes a terminal goal latent at t = 0 from the official task instruction alone, executing 50 Hz 20D continuous rot6d bimanual control.</p>
+            </div>
+          </div>
+          <div class="slot-card">
+            <div class="slot-media" data-dropin-slot="robotwin_demo_2">
+              <img src="assets/frames/ext_umi_bimanual.jpg" alt="Cross-embodiment to bimanual manipulation transfer preview">
+              <span class="video-tag tag-teal">Closed-Loop Contact Recovery</span>
+            </div>
+            <div class="slot-body">
+              <h4>Variance-Reduced Sampling &amp; Stall Recovery</h4>
+              <p>Antithetic inlier averaging and two-stage proprioceptive stall recovery save 44.1% of first-stage and 41.4% of second-stage triggers across 10,000 episodes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Stage 4b: RoboDojo (5-Latent Visual History Memory & Trade-Off)
+         ==================================================================== -->
+    <section class="section" id="robodojo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Stage 4b · Long-Horizon Memory &amp; Bottleneck Analysis</span>
+          <h2 class="section-title">RoboDojo: 5-Latent Visual History Memory &amp; Efficiency–Foresight Trade-Off</h2>
+          <p class="section-lead">
+            Evaluated across 54 Isaac Sim suites (42 distinct tasks, 2,100 valid episodes) spanning Fine Manipulation, Memory, Long-Horizon, Open-Vocabulary, and Generalization.
+          </p>
+        </div>
+
+        <figure class="figure-card" style="margin-bottom: 22px;">
+          <button type="button" class="figure-zoom-btn" aria-label="Zoom 5-latent visual history memory figure">
+            <img src="assets/figures/h5_memory.png" alt="Five-latent visual history memory and 32-step action horizon diagram">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption class="figure-caption">
+            <strong>Figure 9. Five-Latent Visual History Memory &amp; 32-Step Horizon.</strong> Seventeen causal history frames (pinned t = 0 plus 16 multi-scale frames spanning up to 224 commands / ~8.96 s at 25 Hz) compress into 5 compact Wan VAE memory latents preceding a 4-block rolling context, conditioning a 32-step forecast (executing the first 16 commands per replan).
+          </figcaption>
+        </figure>
+
+        <!-- Full-Width RoboDojo Tables (zero horizontal clipping) -->
+        <h3 class="sub-heading">RoboDojo Outcomes by Capability Dimension (54 Suites, 2,100 Episodes)</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="num">Episodes</th>
+                <th class="num">Model-Only Score</th>
+                <th class="num">Model-Only SR (%)</th>
+                <th class="num">With Guards Score</th>
+                <th class="num">With Guards SR (%)</th>
+                <th class="num">Gain (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fine manipulation</td>
+                <td class="num">400</td>
+                <td class="num">31.56</td>
+                <td class="num">26.50</td>
+                <td class="num">31.56</td>
+                <td class="num">26.50</td>
+                <td class="num">0.00</td>
+              </tr>
+              <tr>
+                <td>Memory</td>
+                <td class="num">300</td>
+                <td class="num">38.08</td>
+                <td class="num">37.33</td>
+                <td class="num">49.08</td>
+                <td class="num">48.33</td>
+                <td class="num gain-pos">+11.00</td>
+              </tr>
+              <tr>
+                <td>Long-horizon</td>
+                <td class="num">400</td>
+                <td class="num">25.71</td>
+                <td class="num">18.00</td>
+                <td class="num">29.46</td>
+                <td class="num">21.75</td>
+                <td class="num gain-pos">+3.75</td>
+              </tr>
+              <tr>
+                <td>Open</td>
+                <td class="num">400</td>
+                <td class="num">29.35</td>
+                <td class="num">28.50</td>
+                <td class="num">29.35</td>
+                <td class="num">28.50</td>
+                <td class="num">0.00</td>
+              </tr>
+              <tr>
+                <td>Generalization</td>
+                <td class="num">600</td>
+                <td class="num">36.96</td>
+                <td class="num">32.33</td>
+                <td class="num">36.96</td>
+                <td class="num">32.33</td>
+                <td class="num">0.00</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Weighted overall</td>
+                <td class="num">2,100</td>
+                <td class="num">32.33</td>
+                <td class="num focus">28.53</td>
+                <td class="num">35.28</td>
+                <td class="num focus">31.48</td>
+                <td class="num focus">+2.95</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Three Low-Touch Static Execution Harnesses (Zero External APIs, &lt;26% Commands Edited)</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Low-Touch Guard</th>
+                <th class="num">Edited (%)</th>
+                <th class="num">Base SR (%)</th>
+                <th class="num">New SR (%)</th>
+                <th class="num">Gain (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Press by number</td>
+                <td>Count button presses</td>
+                <td class="num">9.12</td>
+                <td class="num">62.00</td>
+                <td class="num gain-pos">94.00</td>
+                <td class="num gain-pos">+32.00</td>
+              </tr>
+              <tr>
+                <td>Swap T</td>
+                <td>Align within 3 mm and 3&deg;</td>
+                <td class="num">15.90</td>
+                <td class="num">2.00</td>
+                <td class="num gain-pos">36.00</td>
+                <td class="num gain-pos">+34.00</td>
+              </tr>
+              <tr>
+                <td>Make kong</td>
+                <td>Stabilize 3-tile push, return closed-loop control</td>
+                <td class="num">25.73</td>
+                <td class="num">8.00</td>
+                <td class="num gain-pos">38.00</td>
+                <td class="num gain-pos">+30.00</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>54-suite impact</td>
+                <td>Weighted SR across all 5 dimensions (Score: 32.33 &rarr; 35.28)</td>
+                <td class="num"></td>
+                <td class="num focus">28.53</td>
+                <td class="num focus">31.48</td>
+                <td class="num focus">+2.95</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout amber" style="margin-top: 20px;">
+          <strong>Exploratory Protocol &amp; Efficiency–Foresight Trade-Off:</strong> Because our RoboDojo run incorporates supplementary internal demonstrations to mitigate overfitting (expanding Open-task coverage) and uses per-task evaluation-set setting selection, we report it as a self-contained capability diagnostic rather than an official-data-only leaderboard comparison. Contrasting with VPP2 (32.26% bare SR with an extra 8 s / 17-frame future video rollout per replan), WeaveWAM skips online video rollout to prioritize single-GPU W4A16 speed (below), pointing to lightweight subtask or sparse keyframe planning as a promising extension for multi-cycle long-horizon tasks.
+        </div>
+
+        <div class="slot-grid">
+          <div class="slot-card">
+            <div class="slot-media" data-dropin-slot="robodojo_demo_1">
+              <img src="assets/frames/ext_robodojo_cloth.jpg" alt="RoboDojo bimanual manipulation preview">
+              <span class="video-tag tag-pred">RoboDojo · Visual Memory</span>
+            </div>
+            <div class="slot-body">
+              <h4>Memory-Conditioned Recall &amp; Instruction Following</h4>
+              <p>Without any harness, the frozen policy achieves 90.0% SR on <code>cover_blocks</code>, 82.0% on <code>stack_blocks_by_language</code> (34/38 color permutations), and 96.0% on <code>align_blocks</code>.</p>
+            </div>
+          </div>
+          <div class="slot-card">
+            <div class="slot-media" data-dropin-slot="robodojo_demo_2">
+              <img src="assets/frames/ext_agibot_dual.jpg" alt="Multi-step bimanual generalization preview">
+              <span class="video-tag tag-teal">Generalization · 32.33% SR</span>
+            </div>
+            <div class="slot-body">
+              <h4>Visual Randomization Robustness</h4>
+              <p>Across 24 Generalization suites, the frozen policy sustains 37.00% SR (42.50 Score) standard and 27.67% SR (31.42 Score) randomized without external APIs or planners.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Stage 4c: Physical Dual-Arm Deployment on One RTX 5090 (W4A16)
+         ==================================================================== -->
+    <section class="section section-alt" id="real-world">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Stage 4c · Real-World Single-GPU Deployment</span>
+          <h2 class="section-title">Real-Time Dual-Arm Control on One Consumer RTX 5090</h2>
+          <p class="section-lead">
+            Selective W4A16 NVFP4 video-MoE quantization (3.56&times; compression) paired with asymmetric action-only KV-cache execution runs the undistilled 31B policy at 1.26&times; to 1.66&times; real-time within 25.30 GiB peak VRAM.
+          </p>
+        </div>
+
+        <!-- Interactive Real-World Rollout Player (auto-upgrades to MP4 when added) -->
+        <div class="rollout-player">
+          <div class="toolbar-row" style="margin-top: 0;">
+            <div class="video-controls" role="group" aria-label="Real-world benchmark selector">
+              <button type="button" class="tab-btn is-active" data-real-task="cube">Ordered Cube Stacking (90.0% SR)</button>
+              <button type="button" class="tab-btn" data-real-task="desk">Desk Organization (80.0% SR)</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="real-rollout-play">Pause Sequence</button>
+          </div>
+          <div class="rollout-stage" id="real-rollout-stage"></div>
+          <div class="filmstrip-thumbs" id="real-rollout-thumbs"></div>
+          <p class="figure-caption" id="real-rollout-caption" style="margin-bottom: 0;"></p>
+        </div>
+
+        <!-- Full Action Strips Figure -->
+        <figure class="figure-card" style="margin-top: 20px;">
+          <button type="button" class="figure-zoom-btn" aria-label="Zoom physical rollout strips">
+            <img src="assets/figures/real_robot_action_strips_dec10.png" alt="Autonomous physical rollouts on the Tianji Marvin dual-arm robot">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption class="figure-caption">
+            <strong>Figure 11. Complete Autonomous Physical Rollouts (W4A16 NVFP4, 1&times; RTX 5090).</strong>
+            Top: ordered four-cube stacking (18/20 full successes, 97.50% PSR). Bottom: six-milestone desk organization (16/20 full successes, 96.67% PSR; all 4 failures reached 5/6 milestones and occurred solely at final slender-pen insertion).
+          </figcaption>
+        </figure>
+
+        <!-- Full-Width Runtime Diagram + Full-Width Benchmark Tables -->
+        <figure class="figure-card" style="margin-top: 22px;">
+          <button type="button" class="figure-zoom-btn" aria-label="Zoom single-GPU runtime figure">
+            <img src="assets/figures/runtime.png" alt="Single-GPU W4A16 action-only runtime schedule on one RTX 5090">
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption class="figure-caption">
+            <strong>Figure 10. Single-GPU W4A16 Action-Only Runtime on One RTX 5090.</strong> Within each undistilled 10-NFE chunk, the 30B-A3B Video MoE executes only at Euler step 1 to encode live views and populate the KV cache, while steps 2 to 10 run solely on the BF16 Action MoT branch without future video denoising (25.30 GiB peak allocated VRAM).
+          </figcaption>
+        </figure>
+
+        <h3 class="sub-heading">W4A16 NVFP4 Runtime Benchmark on One RTX 5090 (25.30 GiB Peak VRAM)</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Goal Refresh Mode</th>
+                <th class="num">Actions/s</th>
+                <th class="num">ms/chunk</th>
+                <th class="num">vs. 30 Hz</th>
+                <th class="num">All 6 Rec. Rel. L<sub>2</sub></th>
+                <th class="num">Held-Out Test (3)</th>
+                <th class="num">Worst Request</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>W4A16, none</td>
+                <td class="num"><strong>49.95</strong></td>
+                <td class="num">320</td>
+                <td class="num">1.66&times;</td>
+                <td class="num">0.90%</td>
+                <td class="num">1.27%</td>
+                <td class="num">9.36%</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>W4A16, every 7 blocks (0.52 s refresh)</td>
+                <td class="num focus">37.76</td>
+                <td class="num">424</td>
+                <td class="num">1.26&times;</td>
+                <td class="num">0.75%</td>
+                <td class="num">0.98%</td>
+                <td class="num">2.71%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Physical Dual-Arm Manipulation Benchmarks (20 Trials per Task under W4A16)</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Family</th>
+                <th class="num">Cube SR (%)</th>
+                <th class="num">Cube PSR (%)</th>
+                <th class="num">Desk SR (%)</th>
+                <th class="num">Desk PSR (%)</th>
+                <th class="num">Mean SR (%)</th>
+                <th class="num">Mean PSR (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LingBot-VLA</td>
+                <td>VLA</td>
+                <td class="num">15.0</td>
+                <td class="num">31.5</td>
+                <td class="num">20.0</td>
+                <td class="num">76.9</td>
+                <td class="num">17.50</td>
+                <td class="num">54.20</td>
+              </tr>
+              <tr>
+                <td>&pi;<sub>0.5</sub></td>
+                <td>VLA</td>
+                <td class="num">40.0</td>
+                <td class="num">59.0</td>
+                <td class="num">40.0</td>
+                <td class="num">73.1</td>
+                <td class="num">40.00</td>
+                <td class="num">66.05</td>
+              </tr>
+              <tr>
+                <td>G0.5</td>
+                <td>VLA</td>
+                <td class="num">80.0</td>
+                <td class="num">89.5</td>
+                <td class="num"><strong>80.0</strong></td>
+                <td class="num">93.4</td>
+                <td class="num">80.00</td>
+                <td class="num">91.45</td>
+              </tr>
+              <tr>
+                <td>DreamZero (5B)</td>
+                <td>WAM</td>
+                <td class="num">15.0</td>
+                <td class="num">20.0</td>
+                <td class="num">15.0</td>
+                <td class="num">33.3</td>
+                <td class="num">15.00</td>
+                <td class="num">26.65</td>
+              </tr>
+              <tr>
+                <td>&tau;<sub>0</sub>-WM</td>
+                <td>WAM</td>
+                <td class="num">15.0</td>
+                <td class="num">26.2</td>
+                <td class="num">20.0</td>
+                <td class="num">57.2</td>
+                <td class="num">17.50</td>
+                <td class="num">41.70</td>
+              </tr>
+              <tr>
+                <td>LingBot-VA</td>
+                <td>WAM</td>
+                <td class="num">40.0</td>
+                <td class="num">66.6</td>
+                <td class="num">40.0</td>
+                <td class="num">80.1</td>
+                <td class="num">40.00</td>
+                <td class="num">73.35</td>
+              </tr>
+              <tr>
+                <td>Riemann-1.0</td>
+                <td>WAM</td>
+                <td class="num">85.0</td>
+                <td class="num">91.6</td>
+                <td class="num"><strong>80.0</strong></td>
+                <td class="num">95.2</td>
+                <td class="num">82.50</td>
+                <td class="num">93.40</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>WeaveWAM (W4A16)</td>
+                <td>WAM</td>
+                <td class="num focus">90.0</td>
+                <td class="num focus">97.5</td>
+                <td class="num focus">80.0</td>
+                <td class="num focus">96.7</td>
+                <td class="num focus">85.00</td>
+                <td class="num focus">97.08</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Limitations & BibTeX Citation
+         ==================================================================== -->
+    <section class="section" id="citation">
+      <div class="container-narrow">
+        <div class="section-header">
+          <span class="section-eyebrow">Scope &amp; Citation</span>
+          <h2 class="section-title">Limitations &amp; BibTeX</h2>
+        </div>
+
+        <div class="callout" style="margin-bottom: 26px;">
+          <strong>Experimental Boundaries &amp; Future Work:</strong>
+          (1) Controlled cross-stage ablations isolating the independent gain of Stage 1 egocentric pre-training from Stages 2 and 3 at 31B scale remain for future study;
+          (2) RoboDojo results include supplementary internal demonstrations and evaluation-set inference selection, and should be read as exploratory diagnostics;
+          (3) Physical trials span 20 episodes per task, and shared failure modes across simulation (41.6% of RoboTwin failures in three tight-clearance tasks) and physical desk organization (4/4 failures at final pen insertion) highlight fine-contact alignment, online goal-refresh latency, and lightweight subtask planning as priority directions.
+        </div>
+
+        <div class="bibtex-box">
+          <button type="button" class="copy-btn" id="copy-bibtex-btn">Copy BibTeX</button>
+          <pre id="bibtex-code">@article{chen2026weavewam,
+  title   = {WeaveWAM: Weaving Open-Source Human and Robotic Data
+             into a Causal World Action Model},
+  author  = {Chen, Guanjie and Qian, Runjia and Wang, Zile and Zou, Kai and
+             Li, Jiaxin and Wu, Fan and Zhou, Yuhan and Jiang, Boyi and
+             Li, Yunyi and Wu, Yuzhong and Xie, Fan and Li, Yaokun and
+             Lai, Xingyu and Zhang, Jihai and Wang, Zidong and Liu, Ping and
+             Tong, Jingqi and Mou, Yurong and Liu, Zexiang and Kang, Fei and
+             An, Mengyin and He, Jiancheng and Xue, Hua and Wang, Bolun and
+             Liu, Yang and Wang, Yaohui and Li, Yangguang},
+  journal = {Technical Report},
+  year    = {2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      WeaveWAM &middot; Pre-trained and mid-trained exclusively on publicly available open-source and open-access research corpora.
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Figure Lightbox -->
+  <div class="lightbox" id="fig-lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution figure viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close figure viewer">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+</body>
+</html>
