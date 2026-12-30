@@ -142,7 +142,7 @@
         <div class="abstract-card">
           <h2>Abstract</h2>
           <p>
-            Scaling generalist world action models (WAMs) has outgrown teleoperated robot data alone, making publicly available human, handheld, and robotic videos a compelling foundation. Yet weaving human and robotic data into one WAM faces three barriers: moving head cameras versus fixed robot viewpoints, unstructured narrations and articulated hands versus robot grippers and heterogeneous action spaces, and the runtime latency of generating future video before acting. We present <strong>WeaveWAM</strong>, a ~31B causal WAM pre-trained and mid-trained <strong>exclusively on publicly available open-source and open-access research data</strong>, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from action-conditioned future dynamics for sparse goal reuse and frequent, video-free closed-loop updates. Across four stages, we pre-train on 60,000+ hours of egocentric video with VLM-audited anti-hindsight captions and bounded radial tanh PRoPE that decouples head motion yet reduces to standard attention on fixed cameras; we then add origin-anchored goals, bridge low-motion hands to grippers, and unify robot logs into observed end-effector trajectories. Post-trained downstream, WeaveWAM reaches <strong>96.37%</strong> overall success on RoboTwin 2.0 (highest across 50 tasks), <strong>28.53%</strong> bare (<strong>31.48%</strong> with low-touch harnesses) across 54 RoboDojo suites, and <strong>90.0% / 80.0%</strong> real-world dual-arm success on one RTX 5090 under W4A16 quantization (<strong>37.8 to 50.0 actions/s</strong>). Together, these results show that weaving public human and robotic corpora provides a scalable foundation for real-time generalist manipulation without proprietary teleoperation fleets.
+            Scaling generalist world action models (WAMs) has outgrown teleoperated robot data alone, making publicly available human, handheld, and robotic videos a compelling foundation. Yet weaving human and robotic data into one WAM faces three barriers: moving head cameras versus fixed robot viewpoints, unstructured narrations and articulated hands versus robot grippers and heterogeneous action spaces, and the runtime latency of generating future video before acting. We present <strong>WeaveWAM</strong>, a ~31B causal WAM pre-trained and mid-trained <strong>exclusively on publicly available open-source and open-access research data</strong>, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from action-conditioned future dynamics for sparse goal reuse and frequent, video-free closed-loop updates. Across four stages, we pre-train on 60,000+ hours of egocentric video with VLM-audited anti-hindsight captions and bounded radial tanh PRoPE that decouples head motion yet reduces to standard attention on fixed cameras; we then add origin-anchored goals, bridge low-motion hands to grippers, and unify robot logs into observed end-effector trajectories. Post-trained downstream, WeaveWAM reaches <strong>96.37%</strong> overall success on RoboTwin 2.0 (highest overall among compared methods), <strong>28.53%</strong> bare (<strong>31.48%</strong> with low-touch harnesses) in exploratory RoboDojo evaluation, and <strong>90.0% / 80.0%</strong> real-world dual-arm success on one RTX 5090 under W4A16 quantization (<strong>37.8 to 50.0 actions/s</strong>). Together, these results show that weaving public human and robotic corpora provides a scalable foundation for real-time generalist manipulation without proprietary teleoperation fleets.
           </p>
         </div>
 
@@ -288,7 +288,7 @@
               <tr>
                 <td></td>
                 <td>Simulation</td>
-                <td>LIBERO, RoboCasa, RoboTwin</td>
+                <td>LIBERO, RoboCasa, RoboTwin 1.0</td>
                 <td class="num">0.71M windows</td>
               </tr>
               <tr>
@@ -567,7 +567,7 @@
               <span class="zoom-hint">Click to zoom</span>
             </button>
             <figcaption class="figure-caption">
-              <strong>Validation Scaling &amp; Wrist Error.</strong> Radial tanh PRoPE accelerates held-out validation loss reduction and lowers 3D bilateral wrist MAE across all four 6.67 s head-turn clips (mean 193.6 &rarr; 132.4 mm, &minus;31.6%).
+              <strong>Validation Scaling &amp; Wrist Error.</strong> Radial tanh PRoPE improves held-out validation loss and lowers 3D bilateral wrist MAE on held-out 6.67 s validation clips spanning head turns (mean 193.6 &rarr; 132.4 mm, &minus;31.6%).
             </figcaption>
           </figure>
           <figure class="figure-card">
@@ -647,7 +647,7 @@
             </div>
             <div class="slot-body">
               <h4>Planner-Free Global Visual Goal Rollout</h4>
-              <p>Synthesizes a terminal goal latent at t = 0 from the official task instruction alone, executing 50 Hz 20D continuous rot6d bimanual control.</p>
+              <p>Synthesizes a terminal goal latent at t = 0 from the initial context (official task instruction, initial views, and proprioception) without an external planner, executing 50 Hz 20D continuous rot6d bimanual control.</p>
             </div>
           </div>
           <div class="slot-card">
@@ -657,7 +657,7 @@
             </div>
             <div class="slot-body">
               <h4>Variance-Reduced Sampling &amp; Stall Recovery</h4>
-              <p>Antithetic inlier averaging and two-stage proprioceptive stall recovery save 44.1% of first-stage and 41.4% of second-stage triggers across 10,000 episodes.</p>
+              <p>Antithetic inlier averaging lowers alignment variance, while two-stage proprioceptive stall recovery retries stalled rollouts via soft goal refresh and safe-release retraction.</p>
             </div>
           </div>
         </div>
