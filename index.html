@@ -23,13 +23,12 @@
         <span>WeaveWAM</span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
-        <a href="#hero-demo">Real-World</a>
         <a href="#overview">Overview</a>
         <a href="#method">Architecture</a>
         <a href="#egocentric">Egocentric</a>
         <a href="#robotwin">RoboTwin 2.0</a>
         <a href="#robodojo">RoboDojo</a>
-        <a href="#real-world">Deployment</a>
+        <a href="#real-world">Real-World</a>
         <a href="#citation">Citation</a>
       </nav>
     </div>
@@ -87,13 +86,7 @@
         <p class="author-note"><sup>&dagger;</sup>Corresponding authors.</p>
 
         <div class="hero-actions" aria-label="Quick links">
-          <a class="pill-btn" href="#hero-demo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            <span>Real-Robot Demos</span>
-          </a>
-          <a class="pill-btn pill-btn-secondary" href="#overview" id="paper-link">
+          <a class="pill-btn" href="#overview" id="paper-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
@@ -102,36 +95,15 @@
             </svg>
             <span>Abstract &amp; Overview</span>
           </a>
+          <a class="pill-btn pill-btn-secondary" href="#real-world">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Real-Robot Demos</span>
+          </a>
           <a class="pill-btn pill-btn-secondary" href="#citation">
             <span>BibTeX</span>
           </a>
-        </div>
-
-        <!-- Hero Real-Robot Showcase: Live 3-View Observations + Predicted Visual Goal -->
-        <div class="hero-demo-card" id="hero-demo">
-          <div class="hero-demo-toolbar">
-            <div class="hero-demo-controls" role="group" aria-label="Real-world task selector">
-              <button type="button" class="tab-btn is-active" data-hero-task="cube">Cube Stacking &middot; 90.0% SR</button>
-              <button type="button" class="tab-btn" data-hero-task="desk">Desk Organization &middot; 80.0% SR</button>
-            </div>
-            <div class="hero-demo-controls">
-              <div class="view-mode-bar" role="group" aria-label="Video view zoom">
-                <button type="button" class="view-mode-btn is-active" data-hero-view="full">Full View</button>
-                <button type="button" class="view-mode-btn" data-hero-view="head">Head Camera</button>
-                <button type="button" class="view-mode-btn" data-hero-view="goal">Predicted Goal</button>
-              </div>
-              <div class="hero-demo-meta">
-                <span class="hero-meta-badge">1&times; RTX 5090 &middot; W4A16 &middot; 30 Hz control</span>
-                <span class="hero-meta-badge" id="hero-speed-badge">4&times; playback</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-video-stage" id="hero-video-stage">
-            <video id="hero-real-video" src="assets/videos/rollouts/real_cube_stacking.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-          </div>
-          <p class="hero-demo-caption" id="hero-demo-caption">
-            <strong>One visual goal guides seven action chunks.</strong> The robot uses fresh three-view observations (left) for each 16-action chunk at 30 Hz hardware control and refreshes its predicted visual goal (right) every 3.73 s.
-          </p>
         </div>
 
         <!-- Headline Metrics Strip -->
@@ -844,12 +816,34 @@
           </p>
         </div>
 
-        <!-- Full Action Strips Figure (interactive videos are showcased in Hero above) -->
-        <div class="callout teal" style="margin-bottom: 20px;">
-          <strong>Live Dual-View + Goal Videos:</strong> Watch full autonomous rollouts for both Ordered Cube Stacking and Desk Organization (with interactive Head Camera and Predicted Goal zoom views) in the <a href="#hero-demo"><strong>top hero player</strong></a>.
+        <!-- Interactive Real-Robot Showcase: Live 3-View Observations + Predicted Visual Goal -->
+        <div class="hero-demo-card" id="real-demo">
+          <div class="hero-demo-toolbar">
+            <div class="hero-demo-controls" role="group" aria-label="Real-world task selector">
+              <button type="button" class="tab-btn is-active" data-hero-task="cube">Cube Stacking &middot; 90.0% SR</button>
+              <button type="button" class="tab-btn" data-hero-task="desk">Desk Organization &middot; 80.0% SR</button>
+            </div>
+            <div class="hero-demo-controls">
+              <div class="view-mode-bar" role="group" aria-label="Video view zoom">
+                <button type="button" class="view-mode-btn is-active" data-hero-view="full">Full View</button>
+                <button type="button" class="view-mode-btn" data-hero-view="head">Head Camera</button>
+                <button type="button" class="view-mode-btn" data-hero-view="goal">Predicted Goal</button>
+              </div>
+              <div class="hero-demo-meta">
+                <span class="hero-meta-badge">1&times; RTX 5090 &middot; W4A16 &middot; 30 Hz control</span>
+                <span class="hero-meta-badge" id="hero-speed-badge">4&times; playback</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-video-stage" id="hero-video-stage">
+            <video id="hero-real-video" src="assets/videos/rollouts/real_cube_stacking.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
+          </div>
+          <p class="hero-demo-caption" id="hero-demo-caption">
+            <strong>One visual goal guides seven action chunks.</strong> The robot uses fresh three-view observations (left) for each 16-action chunk at 30 Hz hardware control and refreshes its predicted visual goal (right) every 3.73 s.
+          </p>
         </div>
 
-        <figure class="figure-card" style="margin-top: 0;">
+        <figure class="figure-card" style="margin-top: 20px;">
           <button type="button" class="figure-zoom-btn" aria-label="Zoom physical rollout strips">
             <img src="assets/figures/real_robot_action_strips_dec10.png" alt="Autonomous physical rollouts on the Tianji Marvin dual-arm robot">
             <span class="zoom-hint">Click to zoom</span>

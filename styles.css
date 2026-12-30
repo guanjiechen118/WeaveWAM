@@ -286,7 +286,7 @@ button {
    Classic Academic Hero (Nerfies / VPP2 centered single-column)
    -------------------------------------------------------------------------- */
 .hero {
-  padding: 34px 0 32px;
+  padding: 46px 0 38px;
   text-align: center;
   background: radial-gradient(960px 360px at 50% -110px, rgba(30, 64, 255, 0.065), transparent 70%),
               var(--bg);
@@ -318,7 +318,7 @@ button {
 }
 
 .hero-demo-card {
-  margin: 18px auto 22px;
+  margin: 0 auto 20px;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
