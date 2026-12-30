@@ -144,14 +144,73 @@ function initTabs() {
   });
 }
 
-/* ---------- Synchronized Video Controls (Replay All / Pause All) ---------- */
+/* ---------- Hero Real-Robot Dual-View + Goal Showcase ---------- */
+function initHeroRealDemo() {
+  const video = document.getElementById("hero-real-video");
+  const stage = document.getElementById("hero-video-stage");
+  const caption = document.getElementById("hero-demo-caption");
+  const speedBadge = document.getElementById("hero-speed-badge");
+  const taskBtns = document.querySelectorAll("[data-hero-task]");
+  const viewBtns = document.querySelectorAll("[data-hero-view]");
+  if (!video || !stage) return;
+
+  const HERO_TASKS = {
+    cube: {
+      src: DROP_IN_VIDEOS.real_cube_stacking,
+      speed: "4× playback",
+      caption:
+        "<strong>One visual goal guides seven action chunks.</strong> Left: live three-view observations as the right arm stacks blue, yellow, red, and green cubes in order (30 Hz control). Right: predicted visual goal refreshed every 3.73 s."
+    },
+    desk: {
+      src: DROP_IN_VIDEOS.real_desk_organization,
+      speed: "3× playback",
+      caption:
+        "<strong>One visual goal guides seven action chunks.</strong> Left: live three-view observations as dual arms organize four items into the box and insert the pen (30 Hz control). Right: predicted visual goal refreshed every 3.73 s."
+    }
+  };
+
+  taskBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-hero-task");
+      const cfg = HERO_TASKS[key];
+      if (!cfg) return;
+      taskBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (video.getAttribute("src") !== cfg.src) {
+        video.setAttribute("src", cfg.src);
+        video.load();
+      }
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      if (speedBadge) speedBadge.textContent = cfg.speed;
+      if (caption) caption.innerHTML = cfg.caption;
+    });
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-hero-view");
+      viewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      stage.classList.remove("view-head", "view-goal");
+      if (mode === "head") stage.classList.add("view-head");
+      if (mode === "goal") stage.classList.add("view-goal");
+    });
+  });
+}
+
+/* ---------- Synchronized Video Controls (Active Panel Only) ---------- */
 function initVideoToolbars() {
+  function targetVideos(root) {
+    const activePanel = root.querySelector(".tab-panel.is-active");
+    return (activePanel || root).querySelectorAll("video");
+  }
+
   document.querySelectorAll("[data-video-replay]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sel = btn.getAttribute("data-video-replay");
       const root = document.querySelector(sel);
       if (!root) return;
-      root.querySelectorAll("video").forEach((v) => {
+      targetVideos(root).forEach((v) => {
+        if (v.readyState === 0) v.load();
         v.currentTime = 0;
         v.play().catch(() => {});
       });
@@ -163,11 +222,11 @@ function initVideoToolbars() {
       const sel = btn.getAttribute("data-video-pause");
       const root = document.querySelector(sel);
       if (!root) return;
-      root.querySelectorAll("video").forEach((v) => v.pause());
+      targetVideos(root).forEach((v) => v.pause());
     });
   });
 
-  // Click any ego card or PRoPE panel to re-sync its paired videos from t=0
+  // Click any ego card to re-sync its paired videos from t=0
   document.querySelectorAll(".ego-card").forEach((card) => {
     card.addEventListener("click", () => {
       card.querySelectorAll("video").forEach((v) => {
@@ -231,9 +290,14 @@ function initRoboTwin50Tasks() {
   let filter = "all";
   let query = "";
 
+  function normText(s) {
+    return s.toLowerCase().replace(/[_\-\s]+/g, " ").trim();
+  }
+
   function render() {
+    const q = normText(query);
     const items = ROBOTWIN_50_TASKS.filter((item) => {
-      if (query && !item.t.toLowerCase().includes(query)) return false;
+      if (q && !normText(item.t).includes(q)) return false;
       if (filter === "perfect") return item.c === 100 && item.r === 100;
       if (filter === "tight") return item.c < 90 || item.r < 90;
       return true;
@@ -399,17 +463,22 @@ function initLightbox() {
   const closeBtn = document.getElementById("lightbox-close");
   if (!modal || !img) return;
 
-  function open(src, alt, captionText) {
+  let lastTrigger = null;
+
+  function open(src, alt, captionText, trigger) {
+    lastTrigger = trigger || null;
     img.src = src;
     img.alt = alt || "";
     if (cap) cap.textContent = captionText || alt || "";
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
   }
 
   function close() {
     modal.classList.remove("is-open");
     document.body.style.overflow = "";
+    if (lastTrigger) lastTrigger.focus();
   }
 
   document.querySelectorAll(".figure-zoom-btn").forEach((btn) => {
@@ -417,7 +486,7 @@ function initLightbox() {
       const pic = btn.querySelector("img");
       const fig = btn.closest("figure");
       const fc = fig ? fig.querySelector("figcaption") : null;
-      if (pic) open(pic.src, pic.alt, fc ? fc.textContent.trim() : pic.alt);
+      if (pic) open(pic.src, pic.alt, fc ? fc.textContent.trim() : pic.alt, btn);
     });
   });
 
@@ -478,6 +547,7 @@ function initScrollSpy() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroRealDemo();
   initTabs();
   initVideoToolbars();
   initRoboTwinLeaderboard();

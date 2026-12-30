@@ -23,12 +23,13 @@
         <span>WeaveWAM</span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
+        <a href="#hero-demo">Real-World</a>
         <a href="#overview">Overview</a>
         <a href="#method">Architecture</a>
         <a href="#egocentric">Egocentric</a>
         <a href="#robotwin">RoboTwin 2.0</a>
         <a href="#robodojo">RoboDojo</a>
-        <a href="#real-world">Real-World</a>
+        <a href="#real-world">Deployment</a>
         <a href="#citation">Citation</a>
       </nav>
     </div>
@@ -85,18 +86,52 @@
         </div>
         <p class="author-note"><sup>&dagger;</sup>Corresponding authors.</p>
 
-        <!-- Update href below once the arXiv or PDF URL is live -->
-        <div class="hero-actions" aria-label="Paper links">
-          <a class="pill-btn" href="#overview" id="paper-link" title="Update href in index.html with the published arXiv / PDF URL">
+        <div class="hero-actions" aria-label="Quick links">
+          <a class="pill-btn" href="#hero-demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Real-Robot Demos</span>
+          </a>
+          <a class="pill-btn pill-btn-secondary" href="#overview" id="paper-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
               <line x1="16" y1="13" x2="8" y2="13"/>
               <line x1="16" y1="17" x2="8" y2="17"/>
-              <polyline points="10 9 9 9 8 9"/>
             </svg>
-            <span>Paper / Technical Report</span>
+            <span>Abstract &amp; Overview</span>
           </a>
+          <a class="pill-btn pill-btn-secondary" href="#citation">
+            <span>BibTeX</span>
+          </a>
+        </div>
+
+        <!-- Hero Real-Robot Showcase: Live 3-View Observations + Predicted Visual Goal -->
+        <div class="hero-demo-card" id="hero-demo">
+          <div class="hero-demo-toolbar">
+            <div class="hero-demo-controls" role="group" aria-label="Real-world task selector">
+              <button type="button" class="tab-btn is-active" data-hero-task="cube">Cube Stacking &middot; 90.0% SR</button>
+              <button type="button" class="tab-btn" data-hero-task="desk">Desk Organization &middot; 80.0% SR</button>
+            </div>
+            <div class="hero-demo-controls">
+              <div class="view-mode-bar" role="group" aria-label="Video view zoom">
+                <button type="button" class="view-mode-btn is-active" data-hero-view="full">Full View</button>
+                <button type="button" class="view-mode-btn" data-hero-view="head">Head Camera</button>
+                <button type="button" class="view-mode-btn" data-hero-view="goal">Predicted Goal</button>
+              </div>
+              <div class="hero-demo-meta">
+                <span class="hero-meta-badge">1&times; RTX 5090 &middot; W4A16 &middot; 30 Hz control</span>
+                <span class="hero-meta-badge" id="hero-speed-badge">4&times; playback</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-video-stage" id="hero-video-stage">
+            <video id="hero-real-video" src="assets/videos/rollouts/real_cube_stacking.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
+          </div>
+          <p class="hero-demo-caption" id="hero-demo-caption">
+            <strong>One visual goal guides seven action chunks.</strong> The robot uses fresh three-view observations (left) for each 16-action chunk at 30 Hz hardware control and refreshes its predicted visual goal (right) every 3.73 s.
+          </p>
         </div>
 
         <!-- Headline Metrics Strip -->
@@ -114,8 +149,8 @@
             <div class="kpi-label">Real-world dual-arm SR / PSR</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value tabular">37.8–50.0 Hz</div>
-            <div class="kpi-label">Single RTX 5090 (W4A16, 25.3 GiB)</div>
+            <div class="kpi-value tabular">37.8–50.0 act/s</div>
+            <div class="kpi-label">Single RTX 5090 (30 Hz control)</div>
           </div>
         </div>
       </div>
@@ -473,7 +508,7 @@
 
         <!-- 3-Way PRoPE Head-Turn Ablation Videos (6.67 s) -->
         <div class="toolbar-row" style="margin-top: 42px;">
-          <h3 class="sub-heading">Radial tanh PRoPE Ablation Under Large Head Turns (6.67 s Open-Loop, &minus;31.6% Mean Wrist MAE)</h3>
+          <h3 class="sub-heading">Head-Motion Conditioning in 6.67 s Open-Loop Rollouts</h3>
           <div class="video-controls">
             <button type="button" class="ctrl-btn" data-video-replay="#prope-video-tabs">Replay Synced</button>
             <button type="button" class="ctrl-btn" data-video-pause="#prope-video-tabs">Pause</button>
@@ -482,25 +517,25 @@
 
         <div id="prope-video-tabs" data-tab-group>
           <div class="tab-bar" role="tablist" aria-label="PRoPE ablation clips">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="prope-a">Clip A: Rinse Strainer (20.4&deg; Right Turn)</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-b">Clip B: Cut Thread (25.2&deg; Left Turn)</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-c">Clip C: Wipe Toy Gun (0.1&deg; Stationary View)</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="prope-a">Rinse Strainer &middot; 20.4&deg; Right</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-b">Cut Thread &middot; 25.2&deg; Left</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="prope-c">Wipe Toy Gun &middot; 0.1&deg; Stationary</button>
           </div>
 
-          <!-- Clip A: Rinse Strainer (case-15) -->
+          <!-- Rinse Strainer (case-15) -->
           <div class="tab-panel is-active" data-tab-panel="prope-a">
             <div class="prope-compare-card">
               <div class="prope-trio">
                 <div class="video-tile">
-                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_gt.mp4" type="video/mp4"></video>
+                  <video autoplay loop muted playsinline preload="metadata"><source src="assets/videos/prope/case-15_gt.mp4" type="video/mp4"></video>
                   <span class="video-tag">Ground Truth</span>
                 </div>
                 <div class="video-tile">
-                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_noprope.mp4" type="video/mp4"></video>
+                  <video autoplay loop muted playsinline preload="metadata"><source src="assets/videos/prope/case-15_noprope.mp4" type="video/mp4"></video>
                   <span class="video-tag tag-warn">Without PRoPE (157.9 mm)</span>
                 </div>
                 <div class="video-tile">
-                  <video autoplay loop muted playsinline preload="auto"><source src="assets/videos/prope/case-15_prope.mp4" type="video/mp4"></video>
+                  <video autoplay loop muted playsinline preload="metadata"><source src="assets/videos/prope/case-15_prope.mp4" type="video/mp4"></video>
                   <span class="video-tag tag-teal">With Radial tanh PRoPE (126.4 mm)</span>
                 </div>
               </div>
@@ -511,7 +546,7 @@
             </div>
           </div>
 
-          <!-- Clip B: Cut Thread (case-21) -->
+          <!-- Cut Thread (case-21) -->
           <div class="tab-panel" data-tab-panel="prope-b">
             <div class="prope-compare-card">
               <div class="prope-trio">
@@ -529,13 +564,13 @@
                 </div>
               </div>
               <div class="prope-summary">
-                <span><strong>Cut the thread on the green fabric with scissors.</strong> Without PRoPE, the black box stays pinned to the right edge during the 25.2&deg; left turn (peaking at 352 mm error); with PRoPE, the diagonal mat edge enters upper left as the box exits cleanly.</span>
+                <span><strong>Cut the thread on the green fabric with scissors.</strong> Without PRoPE, the black box stays pinned to the right edge during the 25.2&deg; left turn (reaching 352 mm at 3.33 s and peaking at 371 mm); with PRoPE, the diagonal mat edge enters upper left as the box exits cleanly.</span>
                 <span class="prope-delta">Wrist MAE &minus;44% (204.0 &rarr; 114.2 mm)</span>
               </div>
             </div>
           </div>
 
-          <!-- Clip C: Wipe Toy Gun (case-02, stationary view) -->
+          <!-- Wipe Toy Gun (case-02, stationary view, v2-long-5000 matched to paper Fig 6(b)) -->
           <div class="tab-panel" data-tab-panel="prope-c">
             <div class="prope-compare-card">
               <div class="prope-trio">
@@ -549,12 +584,12 @@
                 </div>
                 <div class="video-tile">
                   <video loop muted playsinline preload="none"><source src="assets/videos/prope/case-02_prope.mp4" type="video/mp4"></video>
-                  <span class="video-tag tag-teal">With Radial tanh PRoPE (71.3 mm)</span>
+                  <span class="video-tag tag-teal">With Radial tanh PRoPE (102.1 mm)</span>
                 </div>
               </div>
               <div class="prope-summary">
-                <span><strong>Wipe the white toy gun with the pink cloth.</strong> Under a near-stationary viewpoint (0.1&deg; head turn), Radial tanh PRoPE reduces cleanly to standard attention (P = I<sub>4</sub>), preserving crisp bimanual contact and cutting wrist error in half.</span>
-                <span class="prope-delta">Wrist MAE &minus;50% (143.0 &rarr; 71.3 mm)</span>
+                <span><strong>Wipe the white toy gun with the pink cloth.</strong> Under a near-stationary viewpoint (0.1&deg; head turn), Radial tanh PRoPE preserves crisp bimanual contact and lowers 3D bilateral wrist error from 143.0 to 102.1 mm (matched to Figure 6(b)).</span>
+                <span class="prope-delta">Wrist MAE &minus;29% (143.0 &rarr; 102.1 mm)</span>
               </div>
             </div>
           </div>
@@ -601,7 +636,7 @@
           <div class="chart-header">
             <div>
               <h3 class="chart-title">RoboTwin 2.0 Leaderboard (23 VLA &amp; WAM Policies)</h3>
-              <p class="chart-sub">Official 50-task benchmark · 5,000 Clean + 5,000 Randomized episodes · Sorted descending</p>
+              <p class="chart-sub">Official 50-task benchmark &middot; 5,000 Clean + 5,000 Randomized episodes &middot; Bar scale: 55% to 100% &middot; Sorted descending</p>
             </div>
             <div class="video-controls" role="group" aria-label="Leaderboard metric selector">
               <button type="button" class="tab-btn is-active" data-rt-metric="overall">Overall</button>
@@ -632,34 +667,10 @@
               <input type="search" id="rt-50-search" class="task-search" placeholder="Search task (e.g. hanging, mug, stack)..." aria-label="Search RoboTwin tasks">
               <button type="button" class="ctrl-btn is-active" data-rt-filter="all">All 50</button>
               <button type="button" class="ctrl-btn" data-rt-filter="perfect">200/200 Perfect (15)</button>
-              <button type="button" class="ctrl-btn" data-rt-filter="tight">&lt;90% Tight-Clearance</button>
+              <button type="button" class="ctrl-btn" data-rt-filter="tight">Below 90% in Either Domain (6)</button>
             </div>
           </div>
           <div class="task-grid-50" id="rt-50-grid"></div>
-        </div>
-
-        <!-- Optional Drop-In Simulation Video Showcase -->
-        <div class="slot-grid">
-          <div class="slot-card">
-            <div class="slot-media" data-dropin-slot="robotwin_demo_1">
-              <img src="assets/frames/ext_robotwin_stack.jpg" alt="RoboTwin 2.0 bimanual ALOHA-AgileX manipulation preview">
-              <span class="video-tag tag-pred">RoboTwin 2.0 · Global Goal</span>
-            </div>
-            <div class="slot-body">
-              <h4>Planner-Free Global Visual Goal Rollout</h4>
-              <p>Synthesizes a terminal goal latent at t = 0 from the initial context (official task instruction, initial views, and proprioception) without an external planner, executing 50 Hz 20D continuous rot6d bimanual control.</p>
-            </div>
-          </div>
-          <div class="slot-card">
-            <div class="slot-media" data-dropin-slot="robotwin_demo_2">
-              <img src="assets/frames/ext_umi_bimanual.jpg" alt="Cross-embodiment to bimanual manipulation transfer preview">
-              <span class="video-tag tag-teal">Closed-Loop Contact Recovery</span>
-            </div>
-            <div class="slot-body">
-              <h4>Variance-Reduced Sampling &amp; Stall Recovery</h4>
-              <p>Antithetic inlier averaging lowers alignment variance, while two-stage proprioceptive stall recovery retries stalled rollouts via soft goal refresh and safe-release retraction.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -688,7 +699,10 @@
         </figure>
 
         <!-- Full-Width RoboDojo Tables (zero horizontal clipping) -->
-        <h3 class="sub-heading">RoboDojo Outcomes by Capability Dimension (54 Suites, 2,100 Episodes)</h3>
+        <h3 class="sub-heading">RoboDojo Outcomes by Capability Dimension (42 Tasks, 54 Suites, 2,100 Episodes)</h3>
+        <div class="exploratory-banner">
+          <strong>Exploratory evaluation:</strong> Includes supplementary internal training demonstrations and per-task evaluation-set inference settings; reported as a self-contained capability diagnostic rather than an official-data-only leaderboard comparison.
+        </div>
         <div class="table-wrap">
           <table class="acad-table">
             <thead>
@@ -812,30 +826,7 @@
         </div>
 
         <div class="callout amber" style="margin-top: 20px;">
-          <strong>Exploratory Protocol &amp; Efficiency–Foresight Trade-Off:</strong> Because our RoboDojo run incorporates supplementary internal demonstrations to mitigate overfitting (expanding Open-task coverage) and uses per-task evaluation-set setting selection, we report it as a self-contained capability diagnostic rather than an official-data-only leaderboard comparison. Contrasting with VPP2 (32.26% bare SR with an extra 8 s / 17-frame future video rollout per replan), WeaveWAM skips online video rollout to prioritize single-GPU W4A16 speed (below), pointing to lightweight subtask or sparse keyframe planning as a promising extension for multi-cycle long-horizon tasks.
-        </div>
-
-        <div class="slot-grid">
-          <div class="slot-card">
-            <div class="slot-media" data-dropin-slot="robodojo_demo_1">
-              <img src="assets/frames/ext_robodojo_cloth.jpg" alt="RoboDojo bimanual manipulation preview">
-              <span class="video-tag tag-pred">RoboDojo · Visual Memory</span>
-            </div>
-            <div class="slot-body">
-              <h4>Memory-Conditioned Recall &amp; Instruction Following</h4>
-              <p>Without any harness, the frozen policy achieves 90.0% SR on <code>cover_blocks</code>, 82.0% on <code>stack_blocks_by_language</code> (34/38 color permutations), and 96.0% on <code>align_blocks</code>.</p>
-            </div>
-          </div>
-          <div class="slot-card">
-            <div class="slot-media" data-dropin-slot="robodojo_demo_2">
-              <img src="assets/frames/ext_agibot_dual.jpg" alt="Multi-step bimanual generalization preview">
-              <span class="video-tag tag-teal">Generalization · 32.33% SR</span>
-            </div>
-            <div class="slot-body">
-              <h4>Visual Randomization Robustness</h4>
-              <p>Across 24 Generalization suites, the frozen policy sustains 37.00% SR (42.50 Score) standard and 27.67% SR (31.42 Score) randomized without external APIs or planners.</p>
-            </div>
-          </div>
+          <strong>Efficiency–Foresight Trade-Off &amp; Intrinsic Capabilities:</strong> Without any harness, the frozen policy achieves 90.0% SR on <code>cover_blocks</code>, 82.0% on <code>stack_blocks_by_language</code> (34/38 color permutations), and 96.0% on <code>align_blocks</code>, while sustaining 37.00% standard and 27.67% randomized SR across 24 Generalization suites. Contrasting with VPP2 (32.26% bare SR with an extra 8 s / 17-frame future video rollout per replan), WeaveWAM skips online video rollout to prioritize single-GPU W4A16 speed (below), pointing to lightweight subtask or sparse keyframe planning for multi-cycle long-horizon tasks.
         </div>
       </div>
     </section>
@@ -853,22 +844,12 @@
           </p>
         </div>
 
-        <!-- Interactive Real-World Rollout Player (auto-upgrades to MP4 when added) -->
-        <div class="rollout-player">
-          <div class="toolbar-row" style="margin-top: 0;">
-            <div class="video-controls" role="group" aria-label="Real-world benchmark selector">
-              <button type="button" class="tab-btn is-active" data-real-task="cube">Ordered Cube Stacking (90.0% SR)</button>
-              <button type="button" class="tab-btn" data-real-task="desk">Desk Organization (80.0% SR)</button>
-            </div>
-            <button type="button" class="ctrl-btn" id="real-rollout-play">Pause Sequence</button>
-          </div>
-          <div class="rollout-stage" id="real-rollout-stage"></div>
-          <div class="filmstrip-thumbs" id="real-rollout-thumbs"></div>
-          <p class="figure-caption" id="real-rollout-caption" style="margin-bottom: 0;"></p>
+        <!-- Full Action Strips Figure (interactive videos are showcased in Hero above) -->
+        <div class="callout teal" style="margin-bottom: 20px;">
+          <strong>Live Dual-View + Goal Videos:</strong> Watch full autonomous rollouts for both Ordered Cube Stacking and Desk Organization (with interactive Head Camera and Predicted Goal zoom views) in the <a href="#hero-demo"><strong>top hero player</strong></a>.
         </div>
 
-        <!-- Full Action Strips Figure -->
-        <figure class="figure-card" style="margin-top: 20px;">
+        <figure class="figure-card" style="margin-top: 0;">
           <button type="button" class="figure-zoom-btn" aria-label="Zoom physical rollout strips">
             <img src="assets/figures/real_robot_action_strips_dec10.png" alt="Autonomous physical rollouts on the Tianji Marvin dual-arm robot">
             <span class="zoom-hint">Click to zoom</span>
@@ -899,8 +880,8 @@
                 <th class="num">Actions/s</th>
                 <th class="num">ms/chunk</th>
                 <th class="num">vs. 30 Hz</th>
-                <th class="num">All 6 Rec. Rel. L<sub>2</sub></th>
-                <th class="num">Held-Out Test (3)</th>
+                <th class="num">All 6 (Pooled)</th>
+                <th class="num">Test 3 (Pooled)</th>
                 <th class="num">Worst Request</th>
               </tr>
             </thead>
