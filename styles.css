@@ -477,8 +477,9 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 18px;
-  font-size: 14px;
+  gap: 4px 16px;
+  max-width: 960px;
+  font-size: 13.5px;
   color: var(--muted);
   margin: 0 auto 6px;
 }
